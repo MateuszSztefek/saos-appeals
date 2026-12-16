@@ -19,6 +19,7 @@ saos-judgments = "saos_appeals.data.judgments:main"
 saos-pair = "saos_appeals.data.pairs:main"
 saos-label = "saos_appeals.data.labels:main"
 saos-dataset = "saos_appeals.data.dataset:main"
+saos-source-download = "saos_appeals.data.source_list:main"
 
 [dependency-groups]
 dev = [

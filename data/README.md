@@ -8,8 +8,10 @@ data/
   raw/saos/
     judgments/       page-NNNNN.json.gz  -- raw pages of /api/dump/judgments, never edited
     dictionaries/    commonCourts.json, scChambers.json, enrichments.json.gz
-  raw/ms-ncourt/     judgment-ids-<date>.csv  -- every judgment listed by the Ministry of Justice
-                     portal API (the source SAOS imports from): id, signature, dates, court, type
+  raw/ms-ncourt/     judgment-ids-<date>.csv  -- saos-source-download: every judgment listed by the
+                     Ministry of Justice portal API (the source SAOS imports from): id, signature,
+                     dates, court, department, type; judgment-ids-<date>.json next to it holds the
+                     download time, per-window counts and the file's SHA-256
   raw/ms-statystyka/ official caseload statistics from isws.ms.gov.pl (PDF) and the tables parsed
                      from them (stab.json, rates_merits.csv); input of saos_appeals.source_figures
   interim/           derived from raw, reproducible with the package's commands

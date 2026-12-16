@@ -92,3 +92,17 @@ next to them lists each file's SHA-256, row counts and split boundaries, so a
 downloaded copy can be verified with `sha256sum`.
 
 See [data/README.md](data/README.md) for what each file holds.
+
+## Source list
+
+SAOS imports common-court judgments from the Ministry of Justice court portal.
+The source-quality report compares SAOS with what the portal lists:
+
+```bash
+uv run saos-source-download   # data/raw/ms-ncourt/judgment-ids-<date>.csv, about 460k rows
+```
+
+The command pages through the portal API by judgment date and refuses to write a
+date window unless it received as many judgments as the API says the window
+holds. The portal changes from day to day, so the file carries the download date
+in its name and a `.json` file with its SHA-256 next to it.
