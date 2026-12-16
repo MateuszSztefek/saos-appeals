@@ -21,3 +21,6 @@ RESULTS_DIR = REPO_ROOT / "results"
 SAOS_RAW_DIR = RAW_DIR / "saos"
 SAOS_JUDGMENTS_DIR = SAOS_RAW_DIR / "judgments"
 SAOS_DICTIONARIES_DIR = SAOS_RAW_DIR / "dictionaries"
+
+# List of judgments on the Ministry of Justice court portal, the source SAOS imports from.
+MS_NCOURT_DIR = RAW_DIR / "ms-ncourt"
