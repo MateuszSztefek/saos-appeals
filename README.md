@@ -26,6 +26,7 @@ src/saos_appeals/      importable package; reusable code goes here, not in noteb
   data/                SAOS download, filtering, dataset construction
 notebooks/             exploration, numbered 01_, 02_, ...; outputs are stripped on commit
 results/               experiment result tables (CSV / JSON) committed to the repo
+sources/               official documents the results are computed from (see sources/ms-statistics/)
 data/                  raw and derived data, ignored by git (see data/README.md)
 docs/                  project documentation
 ```
@@ -92,3 +93,25 @@ next to them lists each file's SHA-256, row counts and split boundaries, so a
 downloaded copy can be verified with `sha256sum`.
 
 See [data/README.md](data/README.md) for what each file holds.
+
+## Official statistics
+
+The source-quality report compares the number of published judgments with the
+number of cases the courts resolved. The second number comes from Ministry of
+Justice reports kept in [sources/ms-statistics/](sources/ms-statistics/):
+
+```bash
+uv run saos-ms-statistics   # PDF reports -> results/ms-statistics/*.csv
+```
+
+| table | one row is |
+|---|---|
+| `caseload.csv` | a repertory at a court level in a year: cases received, resolved, pending |
+| `merits.csv` | the same, with the number of resolved cases decided on the merits (from 2015) |
+| `stability.csv` | a repertory in a year: appeals resolved and appeals dismissed |
+| `stability-regions.csv` | an appeal region in 2022: appeals resolved and dismissed |
+| `unparsed-lines.csv` | a table line the parser refused to read, with the reason |
+| `summary.csv` | a report and table: rows read and lines refused |
+
+A number is accepted only if it reproduces the ratio printed in the same table
+row, so a misread row ends up in `unparsed-lines.csv` rather than in the data.
