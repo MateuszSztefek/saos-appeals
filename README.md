@@ -1,17 +1,29 @@
-# saos-appeal-classifier
+# saos-appeals
 
 Predicting whether an appeal against a first-instance judgment of a Polish
 common court will be granted, from the first-instance judgment itself, using
 public court judgments from [SAOS](https://www.saos.org.pl) (System Analizy
 Orzeczeń Sądowych).
 
+> **Status (December 2026).** The course project this repository was built for
+> has moved to administrative-court data:
+> [nsa-cassation-classifier](https://github.com/MateuszSztefek/nsa-cassation-classifier).
+> The reason is the source: the Ministry of Justice portal that
+> SAOS mirrors publishes only a few percent of judgments, and which ones depends
+> on individual courts and judges. The measurements are in
+> [docs/saos-jakosc-zrodla.md](docs/saos-jakosc-zrodla.md) (in Polish).
+>
+> This repository stays as the SAOS part of that work: the pipeline that pairs
+> appeals with first-instance judgments and labels the outcome, the EDA
+> notebooks, and the data-quality and source-quality reports.
+
 ## Quickstart
 
 Requires [uv](https://docs.astral.sh/uv/). It installs the right Python version for you.
 
 ```bash
-git clone https://github.com/MateuszSztefek/saos-appeal-classifier.git
-cd saos-appeal-classifier
+git clone https://github.com/MateuszSztefek/saos-appeals.git
+cd saos-appeals
 uv sync                      # creates .venv with runtime + dev dependencies
 uv run pre-commit install    # lint and notebook hooks on every commit
 ```
