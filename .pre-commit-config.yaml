@@ -6,6 +6,8 @@ repos:
       - id: end-of-file-fixer
       - id: check-added-large-files
         args: ["--maxkb=1024"]
+        # official reports kept as the source of results/ms-statistics
+        exclude: ^sources/ms-statistics/.*\.pdf$
       - id: check-yaml
       - id: check-toml
       - id: check-merge-conflict

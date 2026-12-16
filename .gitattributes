@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.ipynb text eol=lf
 *.png binary
+*.pdf binary
 *.parquet binary
 *.gz binary
